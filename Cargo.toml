@@ -1,0 +1,16 @@
+[package]
+name = "bastion"
+version = "0.1.0"
+edition = "2021"
+description = "Defensive security toolkit: secret scanning, HTTP header and TLS audits, file integrity, password checks"
+license = "MIT"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+rayon = "1"
+regex = "1"
+walkdir = "2"
+
+[profile.release]
+lto = true
+codegen-units = 1
