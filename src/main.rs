@@ -1,3 +1,4 @@
+mod headers;
 mod secrets;
 
 use clap::{Parser, Subcommand};
@@ -13,11 +14,14 @@ struct Cli {
 enum Command {
     /// Scan files for leaked secrets and credentials
     Secrets(secrets::SecretsArgs),
+    /// Audit the HTTP security headers of a website
+    Headers(headers::HeadersArgs),
 }
 
 fn main() {
     let code = match Cli::parse().command {
         Command::Secrets(a) => secrets::run(a),
+        Command::Headers(a) => headers::run(a),
     };
     std::process::exit(code);
 }
