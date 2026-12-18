@@ -1,5 +1,6 @@
 mod headers;
 mod secrets;
+mod tls;
 
 use clap::{Parser, Subcommand};
 
@@ -16,12 +17,15 @@ enum Command {
     Secrets(secrets::SecretsArgs),
     /// Audit the HTTP security headers of a website
     Headers(headers::HeadersArgs),
+    /// Check a TLS certificate and the negotiated protocol
+    Tls(tls::TlsArgs),
 }
 
 fn main() {
     let code = match Cli::parse().command {
         Command::Secrets(a) => secrets::run(a),
         Command::Headers(a) => headers::run(a),
+        Command::Tls(a) => tls::run(a),
     };
     std::process::exit(code);
 }
