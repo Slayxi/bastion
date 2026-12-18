@@ -47,7 +47,7 @@ fn strength(pw: &str) -> Strength {
     if pw.chars().any(|c| c.is_ascii_punctuation() || c == ' ') {
         pool += 33;
     }
-    if pw.chars().any(|c| !c.is_ascii()) {
+    if !pw.is_ascii() {
         pool += 100;
     }
     let mut bits = len as f64 * f64::from(pool.max(1)).log2();
