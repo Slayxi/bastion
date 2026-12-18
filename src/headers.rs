@@ -235,7 +235,7 @@ pub fn run(args: HeadersArgs) -> i32 {
         }
     }
 
-    issues.sort_by(|a, b| b.severity.cmp(&a.severity));
+    issues.sort_by_key(|i| std::cmp::Reverse(i.severity));
     let score = (100 - issues.iter().map(|i| i.severity.penalty()).sum::<i32>()).max(0);
 
     println!("{final_url}");
