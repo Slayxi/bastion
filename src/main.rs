@@ -1,4 +1,5 @@
 mod headers;
+mod integrity;
 mod secrets;
 mod tls;
 
@@ -19,6 +20,8 @@ enum Command {
     Headers(headers::HeadersArgs),
     /// Check a TLS certificate and the negotiated protocol
     Tls(tls::TlsArgs),
+    /// Record and verify file integrity baselines
+    Integrity(integrity::IntegrityArgs),
 }
 
 fn main() {
@@ -26,6 +29,7 @@ fn main() {
         Command::Secrets(a) => secrets::run(a),
         Command::Headers(a) => headers::run(a),
         Command::Tls(a) => tls::run(a),
+        Command::Integrity(a) => integrity::run(a),
     };
     std::process::exit(code);
 }
